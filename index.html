@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salus</title>
+<meta name="claude:search" content="Company website for Salus, a home-based post-acute management services organization (MSO) that moves patients out of the hospital and SNF and manages them at home, for a transition period or ongoing, with care delivered by My Home Doctor or other home-based providers and practices that meet its standards. Covers the problem, who it serves, a slide-by-slide walkthrough of how it works, SNF drivers and home services, results from its clinical spine and value-based partnership models. Clean corporate navy and white site with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE corporate, payer-facing; restraint over decoration
+   IDEA an investor-grade company site in the Aurelio / ProData navy family
+   PICTURE the hero stat band, the four-step episode line and the SNF driver table
+   COLOUR white and #F4F7FA grounds, navy #1E3F63 / #16304C bands, red #C82030 only for actions and one highlight
+   TYPE Inter throughout (700 headlines, tight), Space Grotesk for figures
+   LAYOUT one 1200px grid; every section opens with the same two-column header; one card style */
+:root{--navy:#1E3F63;--deep:#16304C;--blue:#3A6A98;--sky:#8FBAE1;--red:#C82030;--ink:#14202E;--body:#45505C;--mute:#6B7684;--rule:#E3E8EE;--tint:#E7ECF2;--tint2:#F3F6F9;--ondark:#BFD0E2;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.6 Inter,-apple-system,"Segoe UI",sans-serif;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;color:var(--ink);letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
+h3{font-size:18px;letter-spacing:-.01em;line-height:1.3;font-weight:600}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw)}
+section{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:48px;padding-bottom:28px;border-bottom:1px solid #D5DDE6}
+.head h2{font-size:clamp(28px,3.4vw,40px);margin-top:12px}
+.head h2 span{color:var(--blue)}
+.on-dark .head h2 span,.cta h2 span,.spine h3 span{color:var(--sky)}
+.hero .stats span{color:var(--sky)}
+.panel dd{color:var(--sky)!important}
+.card .k,.step .k{color:var(--blue)}
+.head p{font-size:17px;color:var(--mute)}
+.on-dark .head{border-color:rgba(255,255,255,.14)}.on-dark .head h2{color:#fff}.on-dark .head p{color:var(--ondark)}.on-dark .eyebrow{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;font-size:15px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#A91B28}
+.btn-line{border-color:rgba(255,255,255,.35);color:#fff}.btn-line:hover{border-color:#fff}
+.fig{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:820px){section{padding:68px 0}.head{grid-template-columns:1fr;margin-bottom:36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;height:72px;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:21px;letter-spacing:-.02em}
+.brand svg{width:34px;height:24px}
+.links{display:flex;gap:30px;margin-left:auto;align-items:center}
+.links a{font-size:14px;font-weight:500;color:var(--ondark)}.links a:hover{color:#fff}
+.links .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:4px 0}
+@media(max-width:900px){.burger{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--deep);flex-direction:column;align-items:flex-start;gap:0;padding:8px max(20px,4vw) 20px;margin:0}.links.open{display:flex}.links a{padding:12px 0;font-size:16px}.links .btn{margin-top:8px}}
+</style>
+<nav>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Salus home"><svg viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="22" cy="12" r="9.5" fill="none" stroke="#E0384A" stroke-width="2.8"/></svg>Salus</a>
+    <div class="links" id="links">
+      <a href="#problem">Problem</a><a href="#who">Who we serve</a><a href="#how">How it works</a><a href="#proof">Results</a><a href="#partnership">Partnership</a>
+      <a href="#contact" class="btn btn-red">Book a meeting</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<style>
+.hero{background:radial-gradient(circle at 85% 10%,rgba(143,186,225,.14),transparent 45%),linear-gradient(165deg,#1E3F63 0%,#16304C 70%);color:#fff;padding:104px 0 112px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.case{background:#fff;border-radius:12px;border:1px solid #DCE3EA;box-shadow:0 12px 32px rgba(20,32,46,.12);color:var(--body);overflow:hidden}
+.case-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.case-h b{color:var(--ink);font-size:15px}.case-h span{font-size:12px;font-weight:600;color:#1B7A4B;background:#E7F5EE;padding:4px 10px;border-radius:999px}
+.case-m{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+.case-m div{background:#fff;padding:12px 22px}.case-m small{display:block;font-size:12px;color:var(--mute)}.case-m strong{font-size:14px;color:var(--ink);font-weight:600}
+.case ol{list-style:none;padding:8px 22px 14px}
+.case li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;font-size:14px;color:var(--ink)}
+.case li i{width:10px;height:10px;border-radius:50%;background:#1B7A4B;justify-self:center}
+.case li.now i{background:var(--blue);box-shadow:0 0 0 4px #DCE8F4}
+.case li.next i{background:#fff;border:2px solid var(--rule)}.case li.next{color:var(--mute)}
+.case li em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.case-f{font-size:12px;color:var(--mute);padding:10px 22px;background:var(--tint)}
+.day{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center;padding-top:56px;border-top:1px solid var(--rule)}
+.day h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;margin:12px 0 14px}
+.day p{font-size:17px;color:var(--mute)}
+@media(max-width:900px){.day{grid-template-columns:1fr}}
+.hero .eyebrow{color:var(--sky)}
+.hero h1{color:#fff;font-size:clamp(40px,5.4vw,64px);letter-spacing:-.03em;line-height:1.04;margin:18px 0 24px;max-width:20ch}
+.hero h1 span{color:#E8394B}
+.hero .lead{font-size:19px;color:var(--ondark);max-width:56ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px;border-top:1px solid rgba(255,255,255,.14)}
+.stats div{padding:32px 24px 40px 0}
+.stats div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.14)}
+.stats .fig{display:block;font-size:clamp(32px,3.4vw,42px);color:#fff;line-height:1}
+.stats span{display:block;margin-top:10px;font-size:14px;color:var(--ondark)}
+@media(max-width:820px){.hero{padding-top:80px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:24px 16px 24px 0}.stats div+div{padding-left:16px}.stats div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14)}.stats div:nth-child(4){border-top:1px solid rgba(255,255,255,.14)}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+    <div class="eyebrow">The home-based post-acute MSO</div>
+    <h1>Out of the hospital and SNF. <span>Managed at home.</span></h1>
+    <p class="lead">Salus is a management services organization that moves patients out of the hospital and skilled nursing facility and manages them at home, for a transition period or ongoing. Care is delivered by My Home Doctor or other home-based providers and practices that meet Salus standards, with every ancillary service under one agreement.</p>
+    <div class="ctas"><a href="#contact" class="btn btn-red">Book a meeting</a><a href="#how" class="btn btn-line">How it works</a></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid #DCE3EA;border-radius:8px;padding:28px;box-shadow:0 1px 2px rgba(20,32,46,.05),0 4px 14px rgba(20,32,46,.04)}
+.card .k{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.ico{width:44px;height:44px;padding:11px;border-radius:9px;background:var(--navy);fill:none;stroke:var(--sky);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+
+.card h3{margin-bottom:8px}
+.card p{font-size:15px}
+.note{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--tint);border-radius:8px;padding:24px 28px}
+.note b{font-size:13px;font-weight:600;color:var(--red);white-space:nowrap;padding-top:2px}
+.note p{font-size:16px;color:var(--ink)}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="problem">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">The problem</div><h2>Facility days are <span>a coordination failure.</span></h2></div>
+      <p>A member ready to leave the hospital needs infusion, equipment, nursing, wound care and a physician, from five vendors on five timelines. The member can't wait, so the discharge defaults to the facility. Salus closes that gap by managing the home as one coordinated service.</p>
+    </div>
+    <div class="grid4">
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8m0 6h18v4M7 11a2 2 0 1 0 0-.01M10 14V10h8a3 3 0 0 1 3 3v1"/></svg><div class="k">Inpatient days</div><h3>Discharges wait on the home</h3><p>Length of stay grows while equipment, nursing and infusion are arranged one vendor at a time.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><div class="k">ER visits</div><h3>No one answers at night</h3><p>A member gets worse after hours, no clinician can come, and the ER becomes the default.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div class="k">Observation stays</div><h3>Tests need a hospital bed</h3><p>Labs, imaging and IV therapy that could happen at home keep members in observation.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4M2 21h20"/></svg><div class="k">SNF episodes</div><h3>The home isn't ready</h3><p>About 1 in 5 inpatient discharges goes to a SNF, more among frail members with several chronic conditions.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+#who{background:var(--tint)}
+.who .card{display:flex;flex-direction:column;border-top:3px solid var(--blue)}
+.who .card .k{color:var(--blue)}
+.who .card ul{list-style:none;margin-top:14px;border-top:1px solid var(--rule)}
+.who .card li{font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.std{margin-top:16px;background:#fff;border:1px solid #DCE3EA;box-shadow:0 1px 2px rgba(20,32,46,.05);border-radius:8px;padding:24px 32px}
+.std-h{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:14px}
+.std-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.std-g div{padding-right:16px}.std-g div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.std-g b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--navy);font-weight:600;white-space:nowrap}
+.std-g span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
+@media(max-width:900px){.std-g{grid-template-columns:1fr 1fr;gap:16px 0}.std-g div+div{border-left:0;padding-left:0}.std{padding:22px}}
+.spine{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px;background:var(--navy);border-radius:8px;padding:32px 36px;color:var(--ondark)}
+.spine .eyebrow{color:var(--sky)}
+.spine h3{color:#fff;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:10px}
+.spine p{font-size:16px}.spine b{color:#fff;font-weight:600}
+@media(max-width:900px){.spine{grid-template-columns:1fr;padding:28px}}
+</style>
+<section id="who">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Who we serve</div><h2>One MSO for the whole <span>home-based episode.</span></h2></div>
+      <p>Salus sits between the organizations that pay for care and the providers who deliver it at home. We manage the network, the coordination and the reporting so each side can do what it does best.</p>
+    </div>
+    <div class="grid3 who">
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div class="k">Health plans</div><h3>Fewer facility days, one partner</h3><p>Move members home sooner and keep them there, without contracting with a dozen separate home vendors.</p>
+        <ul><li>One agreement for every home service</li><li>Value-based arrangements</li><li>Claims-based reporting</li></ul></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14M10 21v-5h4v5M12 8v5M9.5 10.5h5"/></svg><div class="k">Hospitals and health systems</div><h3>Safe, faster discharges</h3><p>Hand off patients who are ready to leave to a home team that can take them the same day.</p>
+        <ul><li>Same-day discharge acceptance</li><li>Fewer SNF placements and readmissions</li><li>A physician of record at home</li></ul></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v10H3z"/><path d="M10 21v-6h4v6"/></svg><div class="k">Home-based providers</div><h3>Join the network and scale</h3><p>Physician groups and home-based organizations plug into Salus contracts, coordination and ancillary services.</p>
+        <ul><li>Access to plan and system referrals</li><li>Credentialing and network management</li><li>Shared standards and reporting</li></ul></div>
+    </div>
+    <div class="spine">
+      <div><div class="eyebrow">The care network</div><h3>My Home Doctor, and providers <span>who meet our standards.</span></h3></div>
+      <p>Every Salus market is anchored by a physician-led home-based provider that owns the plan of care. Care is delivered by <b>My Home Doctor</b>, caring for patients at home since 2006, or by other home-based providers and practices that meet Salus standards. That is how the model scales across markets.</p>
+    </div>
+    <div class="std">
+      <div class="std-h">Salus provider standards</div>
+      <div class="std-g">
+        <div><b>Physician-led</b><span>A physician owns every plan of care</span></div>
+        <div><b>15 min</b><span>Urgent calls triaged, 24/7</span></div>
+        <div><b>2 to 6 hrs</b><span>From call to clinician at the door</span></div>
+        <div><b>Credentialed</b><span>Licensed, credentialed and monitored</span></div>
+        <div><b>One protocol</b><span>Shared clinical pathways and reporting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#how{background:#fff}
+.sl-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sl-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sl-tab{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--rule);background:#fff;font:600 14px Inter,sans-serif;color:var(--body);cursor:pointer}
+.sl-tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sl-nav{display:flex;gap:8px}
+.sl-nav button{width:44px;height:44px;border-radius:6px;border:1px solid var(--rule);background:#fff;font-size:18px;color:var(--ink);cursor:pointer}
+.sl-tab:focus-visible,.sl-nav button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.slides{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid #D5DDE6;border-radius:10px;background:var(--tint)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:40px 44px;min-width:0;display:flex;flex-direction:column}
+.slide>.flow,.slide>.trk,.slide>.lyr{flex:1;align-content:stretch}
+.slide>.k{font-size:13px;font-weight:600;color:var(--blue)}
+.slide>h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;margin:6px 0 8px}
+.slide>p{font-size:16px;max-width:70ch;margin-bottom:28px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:f}
+.flow div{background:#fff;border:1px solid #DCE3EA;box-shadow:0 1px 2px rgba(20,32,46,.05);border-radius:8px;padding:22px;position:relative}
+.flow b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:600 13px "Space Grotesk",sans-serif;margin-bottom:14px}
+.flow h4,.trk h4,.lyr h4{font-size:16px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.flow p,.lyr p{font-size:14.5px}
+.trk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trk>div{background:#fff;border:1px solid #DCE3EA;box-shadow:0 1px 2px rgba(20,32,46,.05);border-radius:8px;padding:26px 28px}
+.trk .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:4px;background:var(--tint);color:var(--blue);margin-bottom:12px}
+.trk>div:first-child .tag{background:var(--navy);color:#fff}
+.trk dl{margin-top:14px;border-top:1px solid var(--rule)}
+.trk dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.trk dt{color:var(--mute)}.trk dd{color:var(--ink)}
+.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lyr div{background:#fff;display:flex;flex-direction:column;justify-content:flex-start;border:1px solid #DCE3EA;box-shadow:0 1px 2px rgba(20,32,46,.05);border-radius:8px;padding:22px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots span{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.dots span.on{background:var(--navy);width:22px;border-radius:4px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.lyr{grid-template-columns:1fr 1fr}.slide{padding:28px 22px}}
+@media(max-width:600px){.flow,.lyr,.trk{grid-template-columns:1fr}.trk dl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">How it works</div><h2>From hospital bed <span>to managed at home.</span></h2></div>
+      <p>Salus identifies patients who can leave the hospital or SNF, lands them safely at home the same day, and manages them there through a transition or for the long term.</p>
+    </div>
+    <div class="sl-top">
+      <div class="sl-tabs" id="sltabs" role="tablist">
+        <button class="sl-tab" role="tab" id="st-0">The pathway</button><button class="sl-tab" role="tab" id="st-1">Two care tracks</button><button class="sl-tab" role="tab" id="st-2">Where days fall</button><button class="sl-tab" role="tab" id="st-3">The MSO layer</button>
+      </div>
+      <div class="sl-nav"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+    </div>
+    <div class="slides" id="slides" tabindex="0" aria-label="How Salus works">
+      <div class="slide">
+        <div class="k">1 of 4</div><h3>The pathway</h3><p>Every patient moves through the same four steps, whichever provider is delivering care in the home.</p>
+        <div class="flow">
+          <div><b>1</b><h4>Identify</h4><p>Daily ADT feeds, plan referrals and hospital case managers flag patients who could go home instead of staying or going to a SNF.</p></div>
+          <div><b>2</b><h4>Activate</h4><p>A physician-led home team accepts the patient. Equipment, nursing, infusion and wound care are scheduled on one timeline.</p></div>
+          <div><b>3</b><h4>Land at home</h4><p>The patient is seen at home, often the same day, with a single plan of care and 24/7 physician-led triage.</p></div>
+          <div><b>4</b><h4>Manage</h4><p>Patients are managed through a transition, then either discharged to their usual care or kept on ongoing home management.</p></div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="k">2 of 4</div><h3>Two care tracks</h3><p>Some patients need a bridge home. Others need a home-based team for the long term. Salus manages both.</p>
+        <div class="trk">
+          <div><span class="tag">Transitional</span><h4>Managed at home for a period</h4><p>For patients leaving the hospital or SNF who need support to recover safely and avoid a readmission.</p>
+            <dl><div><dt>Who</dt><dd>Recent discharges and SNF-bound patients</dd></div><div><dt>Focus</dt><dd>Same-day landing, medication reconciliation, skilled services, readmission prevention</dd></div><div><dt>Ends</dt><dd>Hand-off back to usual care, or move to ongoing</dd></div></dl></div>
+          <div><span class="tag">Ongoing</span><h4>Managed at home long term</h4><p>For medically complex patients who can't reliably get to a doctor's office and keep cycling back to the hospital.</p>
+            <dl><div><dt>Who</dt><dd>Homebound and high-risk patients with chronic conditions</dd></div><div><dt>Focus</dt><dd>Regular physician-led visits, monitoring, urgent home visits, ancillary services as needed</dd></div><div><dt>Ends</dt><dd>Continues as long as home-based care is the right setting</dd></div></dl></div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="k">3 of 4</div><h3>Where facility days fall</h3><p>Salus reduces avoidable spend across the whole episode, not the SNF alone.</p>
+        <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div><b>A</b><h4>Prevent the acute event</h4><p>15-minute triage around the clock and a clinician at the door in 2 to 6 hours head off ER visits, observation stays and admissions.</p></div>
+          <div><b>B</b><h4>Shorten the hospital stay</h4><p>A home that is ready on discharge day lets the hospital discharge sooner, the most controllable dollar in the episode.</p></div>
+          <div><b>C</b><h4>Replace the SNF stay</h4><p>Skilled nursing, rehab, equipment and IV or wound therapy at home, with transition visits covering the 30-day readmission window.</p></div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="k">4 of 4</div><h3>The MSO layer</h3><p>Providers deliver the care. Salus provides everything around it so care at home works at scale.</p>
+        <div class="lyr">
+          <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><h4>Referral intake</h4><p>One front door for plans, hospitals and case managers, plus ADT surveillance.</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg><h4>Care coordination</h4><p>Schedules every service on one timeline under one plan of care.</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 4.5M12 11.5l5.5 4.5"/></svg><h4>Network management</h4><p>Recruits, credentials and manages home-based and ancillary providers.</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg><h4>Contracting</h4><p>One agreement with each plan or system, covering every service.</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h4>Data and reporting</h4><p>Utilization, quality and outcomes reported against a claims baseline.</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h4>Quality standards</h4><p>Shared clinical protocols and response times across every provider.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <div class="day">
+      <div><div class="eyebrow">In practice</div><h3>A same-day home landing.</h3><p>A patient headed for a SNF is accepted in the morning. By the afternoon, equipment is delivered, infusion is running and a clinician has made the first home visit. Skilled nursing and a transition-of-care follow-up are already on the calendar.</p></div>
+    <div class="case" aria-label="Illustrative example of a Salus referral">
+      <div class="case-h"><b>Referral · Discharge today</b><span>Accepted</span></div>
+      <div class="case-m"><div><small>Track</small><strong>Transitional</strong></div><div><small>Discharging from</small><strong>Inpatient, SNF-bound</strong></div></div>
+      <ol>
+        <li><i></i>Physician accepts the case<em>9:40 am</em></li>
+        <li><i></i>Hospital bed and oxygen delivered<em>12:15 pm</em></li>
+        <li><i></i>Home infusion set up<em>2:00 pm</em></li>
+        <li class="now"><i></i>First home visit<em>4:30 pm</em></li>
+        <li class="next"><i></i>Skilled nursing visit<em>Tomorrow</em></li>
+        <li class="next"><i></i>Transition-of-care follow-up<em>Day 7</em></li>
+      </ol>
+      <div class="case-f">Illustrative example of a same-day home landing</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#services{background:var(--tint)}
+.svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.grp{background:#fff;border:1px solid #DCE3EA;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(20,32,46,.05),0 4px 14px rgba(20,32,46,.04);display:flex;flex-direction:column}
+.grp-h{background:var(--navy);padding:20px 26px;display:flex;align-items:center;gap:14px;min-height:110px}
+.grp-h .ico{margin:0;background:rgba(255,255,255,.1)}
+.grp-h h3{color:#fff;font-size:17px}
+.grp-h span{display:block;font-size:13px;color:var(--sky);margin-top:2px}
+.grp ul{list-style:none;padding:6px 26px 14px;flex:1}
+.grp li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.grp li:last-child{border-bottom:0}
+.grp li b{display:block;color:var(--ink);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.grp li small{display:block;font-size:13.5px;color:var(--mute);margin-top:3px}
+.grp li small i{font-style:normal;color:var(--blue);font-weight:500}
+@media(max-width:960px){.svc3{grid-template-columns:1fr}}
+</style>
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">The services</div><h2>Every SNF reason <span>has a home answer.</span></h2></div>
+      <p>Patients rarely go to a SNF for one reason. Salus covers each driver with a home service, coordinated under one plan of care.</p>
+    </div>
+    <div class="svc3" id="svc3"></div>
+  </div>
+</section>
+
+<style>
+#proof{background:var(--navy)}
+.rbars{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:center}
+.bt{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+.br{display:grid;grid-template-columns:230px minmax(0,1fr) 72px;gap:20px;align-items:center;margin-bottom:16px}
+.bl{color:#fff;font-size:15px;text-align:right}
+.tr{height:38px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.tr i{display:block;height:100%;border-radius:6px}
+.br .fig{font-size:26px;color:var(--sky)}
+.bn{margin-top:14px;font-size:13.5px;color:var(--ondark);padding-left:250px}
+.side{border-left:1px solid rgba(255,255,255,.14);padding-left:40px}
+.side .fig{display:block;font-size:clamp(52px,5.4vw,72px);line-height:1;color:#fff}
+.side strong{display:block;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.side span{display:block;margin-top:6px;font-size:14px;color:var(--sky)}
+@media(max-width:900px){.rbars{grid-template-columns:1fr}.side{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}.br{grid-template-columns:minmax(0,1fr) 64px;gap:8px 14px}.bl{grid-column:1/-1;text-align:left;font-size:14px}.bn{padding-left:0}}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.res div{padding:36px 28px 36px 0}
+.res div+div{padding-left:28px;border-left:1px solid rgba(255,255,255,.14)}
+.res .fig{display:block;font-size:clamp(40px,4.4vw,54px);line-height:1;color:#fff}
+.res div:first-child .fig{color:#E8394B}
+.res strong{display:block;margin-top:14px;color:#fff;font-weight:600;font-size:15px}
+.res span{display:block;margin-top:4px;font-size:14px;color:var(--ondark)}
+.foot-note{margin-top:28px;font-size:16px;color:var(--ondark)}
+.foot-note b{color:#fff;font-weight:600}
+.foot-note{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;margin-top:36px!important}
+@media(max-width:900px){.res{grid-template-columns:1fr 1fr}.res div{padding:28px 16px 28px 0}.res div+div{padding-left:16px}.res div:nth-child(3){border-left:0;padding-left:0}.res div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+</style>
+<section id="proof" class="on-dark">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Results</div><h2>Proven, <span>not projected.</span></h2></div>
+      <p>Salus is new. Its first clinical spine is not: My Home Doctor already runs physician-led home-based care at scale, with results reported by four health plans across Medicare Advantage, Medicaid and D-SNP.</p>
+    </div>
+    <div class="rbars">
+      <div class="bars">
+        <div class="bt">Return on investment reported by health plans</div>
+        <div class="br"><span class="bl">D-SNP and Medicaid plan</span><div class="tr"><i style="width:100%;background:#8FBAE1"></i></div><b class="fig">6.0×</b></div>
+        <div class="br"><span class="bl">Medicaid managed care plan</span><div class="tr"><i style="width:85%;background:#6E93BC"></i></div><b class="fig">5.1×</b></div>
+        <div class="br"><span class="bl">Medicare Advantage plan</span><div class="tr"><i style="width:48%;background:#5A7FA6"></i></div><b class="fig">2.9×</b></div>
+        <p class="bn">6.0× with 105 ER visits and admissions avoided · 5.1× with about $16.9M net benefit · 2.9× actuary-validated, about $15,700 saved per member</p>
+      </div>
+      <div class="side"><b class="fig">38.5%</b><strong>Fewer readmissions</strong><span>Relative reduction for members seen at home after discharge</span></div>
+    </div>
+    <p class="foot-note"><b>Four plans, one finding.</b> Physician-led care at home moves inpatient and readmission events. Salus extends that model to the SNF and to more provider organizations.</p>
+  </div>
+</section>
+
+<style>
+.part{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.terms .card h3{font-size:17px}
+.panel{background:var(--navy);border-radius:8px;padding:32px;color:var(--ondark)}
+.panel h3{color:#fff;font-size:22px;letter-spacing:-.02em;font-weight:700}
+.panel>p{font-size:15px;margin-top:6px}
+.panel dl{margin-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.panel dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14.5px}
+.panel dd{color:#fff;font-weight:600;text-align:right}
+@media(max-width:960px){.part{grid-template-columns:1fr}}
+@media(max-width:560px){.terms{grid-template-columns:1fr}}
+</style>
+<section id="partnership">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Partnership</div><h2>Value-based, <span>built around outcomes.</span></h2></div>
+      <p>We structure each partnership around the results that matter to the plan or system: fewer facility days, fewer readmissions and better care at home. Every arrangement is transparent and measured against the partner's own data.</p>
+    </div>
+    <div class="part">
+      <div class="terms">
+        <div class="card"><h3>One agreement</h3><p>A single contract covers the home-based provider and every ancillary service, replacing a stack of vendor agreements.</p></div>
+        <div class="card"><h3>Flexible models</h3><p>Case rates for transitional episodes, per-member arrangements for ongoing management, or fee-for-service with quality incentives.</p></div>
+        <div class="card"><h3>Shared incentives</h3><p>Performance incentives tied to measurable outcomes, so Salus, its providers and the partner win together.</p></div>
+        <div class="card"><h3>Start focused, then grow</h3><p>Launch with the patients who drive the most facility days in one market, confirm results, then expand.</p></div>
+      </div>
+      <div class="panel">
+        <h3>What partners can measure</h3><p>Reported regularly against a claims-based baseline</p>
+        <dl>
+          <div><dt>Facility days</dt><dd>Inpatient, observation, SNF</dd></div>
+          <div><dt>Avoidable events</dt><dd>ER visits, 30-day readmissions</dd></div>
+          <div><dt>Speed</dt><dd>Referral to first home visit</dd></div>
+          <div><dt>Engagement</dt><dd>Patients reached and managed</dd></div>
+          <div><dt>Quality</dt><dd>Care gaps and patient experience</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{background:linear-gradient(165deg,#1E3F63,#16304C);color:var(--ondark);padding:88px 0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.cta .eyebrow{color:var(--sky)}
+.cta h2{color:#fff;font-size:clamp(28px,3.4vw,40px);margin:12px 0 14px}
+.cta p{font-size:17px}
+.contact{border-left:1px solid rgba(255,255,255,.14);padding-left:40px}
+.contact .name{color:#fff;font-weight:600;font-size:17px}
+.contact .role{font-size:14px;margin-bottom:16px}
+.contact a.mail{display:block;color:var(--sky);font-weight:500;overflow-wrap:anywhere}
+.contact .tel{display:block;color:#fff;margin:4px 0 22px}
+footer{background:#0F2238;color:#8A9BB0;font-size:14px;padding:56px 0 28px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fcols h4{color:#fff;font-size:13px;font-weight:600;margin-bottom:12px}
+.fcols a{display:block;padding:4px 0}.fcols a:hover{color:#fff}
+.fcols .brand{margin-bottom:12px}
+.fbot{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;display:flex;justify-content:space-between;gap:8px 32px;flex-wrap:wrap}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+@media(max-width:820px){.cta .wrap{grid-template-columns:1fr}.contact{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}}
+</style>
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div><div class="eyebrow">Partner with Salus</div><h2>Bring the post-acute <span>episode home.</span></h2><p>Whether you pay for care, discharge patients or deliver care at home, we'll show you how Salus can move more patients home and keep them there.</p></div>
+    <div class="contact">
+      <div class="name">Talk to the Salus team</div><div class="role">Health plans, health systems and home-based providers</div>
+      <a href="mailto:jvarona@myhomedoctor.com?subject=Salus%20partnership" class="btn btn-red">Book a meeting</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><a class="brand" href="#top"><svg viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="22" cy="12" r="9.5" fill="none" stroke="#E0384A" stroke-width="2.8"/></svg>Salus</a><p>The home-based post-acute MSO. Out of the hospital and SNF, managed at home.</p></div>
+    <div><h4>Company</h4><a href="#problem">The problem</a><a href="#who">Who we serve</a><a href="#how">How it works</a></div>
+    <div><h4>Partners</h4><a href="#services">Home services</a><a href="#proof">Results</a><a href="#partnership">Partnership</a></div>
+    <div><h4>Contact</h4><a href="#contact">Book a meeting</a><a href="#partnership">Partnership models</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 Salus</span><span>Salus provides management services and does not practice medicine. Care is delivered by My Home Doctor or other independently contracted, licensed providers and practices that meet Salus standards.</span></div>
+</div></footer>
+
+<script>
+{
+const G=[
+ ['Clinical care','<path d="M12 4v16M4 12h16"/>',[['Home infusion','IV antibiotics or hydration'],['Home wound care','Complex wounds, ulcers or ostomies'],['Skilled home health','Skilled nursing and rehab']]],
+ ['Physician, equipment and diagnostics','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',[['Physician-led transition of care','No physician to own the next 30 days'],['Same-day equipment','Home not safe or equipped: bed, oxygen, mobility'],['Mobile diagnostics','Labs, X-ray, ultrasound or EKG needed to stay home']]],
+ ['Support at home','<path d="M3 11l9-7 9 7v10H3z"/><path d="M10 21v-6h4v6"/>',[['Behavioral health and telepsychiatry','Behavioral health needs or missed medications'],['Personal care and social needs','No caregiver, daily-living help or food'],['Home-based palliative care','Advanced illness'],['Nutrition and tailored meals','Malnutrition slowing recovery']]]
+];
+document.getElementById('svc3').innerHTML=G.map(([n,ic,rows])=>`<div class="grp"><div class="grp-h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><div><h3>${n}</h3><span>${rows.length} home services</span></div></div><ul>${rows.map(([v,w])=>`<li><b>${v}</b><small><i>Replaces SNF for:</i> ${w}</small></li>`).join('')}</ul></div>`).join('');
+const S=document.getElementById('slides'),tabs=[...document.querySelectorAll('.sl-tab')],dots=[...document.querySelectorAll('#dots span')];
+const cur=()=>Math.round(S.scrollLeft/S.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(3,i));S.scrollTo({left:i*S.clientWidth,behavior:'smooth'})};
+const mark=()=>{const i=cur();tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
+document.getElementById('next').addEventListener('click',()=>go(cur()+1));
+S.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+S.addEventListener('scroll',()=>requestAnimationFrame(mark));addEventListener('resize',mark);mark();
+const b=document.getElementById('burger'),l=document.getElementById('links');
+b.addEventListener('click',()=>l.classList.toggle('open'));
+l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));
+}
+</script>
+</body>
+</html>
